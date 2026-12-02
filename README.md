@@ -80,7 +80,8 @@ O arquivo `.nojekyll` desativa o processamento Jekyll.
 - **Formulário de pedido** (`js/components/formulario-pedido.js`): os botões "Pedir" e "Fazer pedido" abrem um
   formulário (bolo já escolhido, nome, quantidade, data, unidade, observações) que monta a mensagem e abre
   `wa.me/<número>` direto na conversa da Jociana, com o link da foto do bolo. Nada é armazenado.
-  **Exige `MARCA.whatsappNumero`**; sem ele, a mensagem é copiada e o cliente vai pelo `bit.ly` (colando o texto).
+  O pedido vai para o WhatsApp **da loja escolhida** (`UNIDADES[].atendimento.whatsappNumero`); com "Tanto faz"
+  ou loja sem número próprio, vai para o geral (`MARCA.whatsappNumero`).
 
 ### Unidades
 Cada item de `UNIDADES` tem `id`, `publicar`, `status`, `nome`, `cidade`, `uf`, `endereco`, `mapaUrl`, `foto`,
@@ -144,7 +145,7 @@ O passo a passo para ativar está no [checklist](docs/INTEGRACAO_BALCAO360.md#8-
 |---|---|
 | Status de funcionamento de Rua Humaitá, 1467 e Rua Major Prado, 304 | `UNIDADES[].status` |
 | Cidade/UF da Rua Major Prado (Humaitá = Centro, Jaú/SP, conforme perfil do WhatsApp Business) | `UNIDADES[].cidade` |
-| Telefones da Rua Major Prado (os da Humaitá vieram do perfil do WhatsApp Business) | `UNIDADES[].atendimento` |
+| WhatsApp e telefones da Rua Major Prado (sem número próprio, os pedidos dela vão para o geral) | `UNIDADES[].atendimento` |
 | Quais dos 26 sabores do catálogo continuam sendo produzidos; preços, se quiser exibir | `js/dados/catalogo-local.js` |
 | Horários, telefone/WhatsApp por unidade, modalidades | `UNIDADES[]` |
 | Unidade de Bauru (Boulevard Shopping): autorização e dados | `UNIDADES` → `bauru-boulevard` |

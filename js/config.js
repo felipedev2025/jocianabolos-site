@@ -108,7 +108,8 @@ export const UNIDADES = [
     foto: null, // TODO(cliente): img/unidades/humaita.webp
     horarios: null, // TODO(cliente)
     // telefones da foto de perfil do WhatsApp Business da marca (vista em 02/12/2026)
-    atendimento: { whatsappUrl: null, whatsappNumero: null, telefone: ["(14) 3622-5589", "(14) 3622-9648"] },
+    // WhatsApp Business da loja (o perfil mostra este endereço): pedidos com esta unidade vão para cá
+    atendimento: { whatsappUrl: null, whatsappNumero: "551441032571", telefone: ["(14) 3622-5589", "(14) 3622-9648"] },
     modalidades: null,
     balcao360: { unidadeId: null, pedidoUrl: null },
   },
@@ -123,6 +124,7 @@ export const UNIDADES = [
     mapaUrl: "https://www.google.com/maps/search/?api=1&query=Jociana+Bolos+Rua+Major+Prado+304",
     foto: null, // TODO(cliente): img/unidades/major-prado.webp
     horarios: null,
+    // TODO(cliente): WhatsApp desta loja (só dígitos, ex.: "5514999999999"). Enquanto null, vai para o geral.
     atendimento: { whatsappUrl: null, whatsappNumero: null, telefone: null },
     modalidades: null,
     balcao360: { unidadeId: null, pedidoUrl: null },
