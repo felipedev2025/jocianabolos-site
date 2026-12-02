@@ -118,8 +118,8 @@ function cardProduto(p) {
         el(
           "a",
           { class: "botao botao-pequeno", href: canal.href, target: "_blank", rel: "noopener" },
-          disp.ok === false ? "Consultar" : canal.tipo === "balcao360" ? "Pedir" : "Pedir pelo WhatsApp",
-          el("span", { class: "sr-only", text: `: ${p.nome}` })
+          disp.ok === false ? "Consultar" : "Pedir",
+          el("span", { class: "sr-only", text: `${canal.tipo === "whatsapp" ? " pelo WhatsApp" : ""}: ${p.nome}` })
         )
       )
     )
@@ -132,6 +132,8 @@ function renderBarra() {
     return;
   }
   barra.hidden = false;
+  // o filtro "só disponíveis" só faz sentido se algum produto estiver marcado como indisponível
+  barra.querySelector(".alternar").hidden = !estado.produtos.some((p) => p.disponivel === false);
   const chips = barra.querySelector(".chips");
   const todas = [{ id: null, nome: "Todos" }, ...estado.categorias.filter((c) => estado.produtos.some((p) => p.categoriaId === c.id))];
   chips.replaceChildren(
@@ -164,7 +166,10 @@ function renderVitrine() {
   if (ocasioes) ocasioes.hidden = true;
   vitrine.replaceChildren(
     ...cats.map((c) => {
-      const n = estado.produtos.filter((p) => p.categoriaId === c.id).length;
+      const daCategoria = estado.produtos.filter((p) => p.categoriaId === c.id);
+      const n = daCategoria.length;
+      const capa = daCategoria.find((p) => p.imagem)?.imagem;
+      const foto = capa ? imagemResponsiva({ ...capa, alt: "" }, { classe: "categoria-foto" }) : null;
       return el(
         "li",
         {},
@@ -172,12 +177,13 @@ function renderVitrine() {
           "a",
           {
             href: "#cardapio",
-            class: "categoria",
+            class: `categoria${foto ? " com-foto" : ""}`,
             onclick: () => {
               estado.categoria = c.id;
               render();
             },
           },
+          foto,
           el("span", { class: "categoria-nome", text: c.nome }),
           el("span", { class: "categoria-qtd", text: `${n} ${n === 1 ? "opção" : "opções"}` })
         )

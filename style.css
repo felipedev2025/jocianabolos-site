@@ -282,7 +282,7 @@ h2 {
 /* vitrine de categorias */
 .vitrine {
   list-style: none; display: grid; gap: 14px;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
   margin-bottom: 36px;
 }
 .categoria {
@@ -292,6 +292,12 @@ h2 {
   text-decoration: none; transition: border-color .2s, transform .2s;
 }
 .categoria:hover { border-color: var(--ouro); transform: translateY(-3px); }
+.categoria.com-foto { position: relative; overflow: hidden; aspect-ratio: 4 / 3; min-height: 0; justify-content: flex-end; gap: 6px; isolation: isolate; }
+.categoria-foto { position: absolute; inset: 0; z-index: -1; }
+.categoria-foto img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+.categoria.com-foto::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(7,5,4,.05) 20%, rgba(7,5,4,.94) 88%); }
+.categoria.com-foto .categoria-nome { color: var(--creme); text-shadow: 0 2px 12px rgba(0,0,0,.6); }
+.categoria.com-foto:hover .categoria-foto img { transform: scale(1.05); }
 .categoria-nome { font-family: var(--serif); font-size: 26px; line-height: 1.05; }
 .categoria-qtd { font-size: 14px; color: var(--texto-suave); }
 
@@ -316,7 +322,7 @@ h2 {
   list-style: none; display: grid; gap: 12px;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
 }
-.galeria-grade li { border-radius: var(--raio); overflow: hidden; background: rgba(246,236,217,.05); aspect-ratio: 4 / 3; }
+.galeria-grade li { border-radius: var(--raio); overflow: hidden; background: rgba(246,236,217,.05); aspect-ratio: 4 / 5; }
 .galeria-grade img { width: 100%; height: 100%; object-fit: cover; }
 
 /* catálogo */
@@ -346,7 +352,7 @@ h2 {
   display: flex; flex-direction: column; overflow: hidden;
   border-radius: var(--raio); border: 1px solid var(--linha); background: rgba(246,236,217,.04);
 }
-.produto-foto { aspect-ratio: 4 / 3; background: rgba(246,236,217,.06); }
+.produto-foto { aspect-ratio: 4 / 5; background: rgba(246,236,217,.06); overflow: hidden; }
 .produto-foto img { width: 100%; height: 100%; object-fit: cover; }
 .produto-sem-foto, .foto-ausente {
   background:
@@ -356,6 +362,8 @@ h2 {
   opacity: .5;
 }
 .produto-corpo { display: flex; flex-direction: column; gap: 8px; padding: 20px; flex: 1; }
+.produto-foto img { transition: transform .5s; }
+.produto:hover .produto-foto img { transform: scale(1.04); }
 .produto h3 { font-family: var(--serif); font-size: 24px; font-weight: 700; line-height: 1.1; }
 .produto-cat { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--ouro-claro); }
 .produto-desc { font-size: 15px; line-height: 1.55; color: var(--texto-suave); }
@@ -509,6 +517,18 @@ h2 {
   .pedido-acoes { width: 100%; }
   .seletor-unidade { flex-basis: 100%; }
   .cta { padding: 22px 28px; }
+  /* cardápio em 2 colunas no celular */
+  .catalogo-grade { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .produto-corpo { padding: 12px; gap: 4px; }
+  .produto h3 { font-size: 17px; }
+  .produto-cat { font-size: 10px; letter-spacing: .12em; }
+  .produto-desc { font-size: 13px; }
+  .produto-rodape { padding-top: 8px; }
+  .produto-rodape .botao { width: 100%; }
+  .vitrine { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .categoria.com-foto { aspect-ratio: 1 / 1; padding: 14px; }
+  .categoria-nome { font-size: 20px; }
+  .galeria-grade { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 }
 @media (hover: none) {
   .botao:hover, .pill:hover, .cta:hover { transform: none; }

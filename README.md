@@ -26,6 +26,7 @@ style.css                  estilos (paleta da marca: preto #0d0a07, dourado #d4a
 main.js                    experiência 3D + cursor (isolada: se falhar, o resto do site funciona)
 js/
   config.js                ← ÚNICO arquivo de configuração (marca, WhatsApp, unidades, catálogo, Balcão360)
+  dados/catalogo-local.js  catálogo transitório (26 produtos + galeria, das artes oficiais da marca)
   app.js                   inicializa a interface (menu, revelação, componentes)
   lib/util.js              DOM seguro, validação de URL, preço, localStorage, <picture>
   services/balcao360.js    cliente da API e links públicos do Balcão360 (desativado)
@@ -94,8 +95,9 @@ endereços, atualize também `#lista-unidades` em `index.html`.
 
 ### Catálogo
 - `CATALOGO.fonte`: `"local"` (hoje) ou `"balcao360"`.
-- `CATALOGO.local` existe só como ponte e deve conter **apenas produtos confirmados** pela cliente.
-  Esvazie a lista quando o Balcão360 assumir.
+- `CATALOGO.local` aponta para `js/dados/catalogo-local.js`: 26 produtos em 6 categorias, com fotos e nomes
+  tirados das artes oficiais publicadas pela marca no Instagram (enviadas pelo responsável do projeto).
+  Sem preços e com `disponivel: null`, porque os posts são de 2018–2021. Esvazie a lista quando o Balcão360 assumir.
 - Sem produtos, o cardápio mostra o estado institucional "Cardápio sob medida", com o botão do WhatsApp.
 - Preços ficam em **centavos inteiros**; `null` não exibe preço.
 
@@ -137,12 +139,14 @@ O passo a passo para ativar está no [checklist](docs/INTEGRACAO_BALCAO360.md#8-
 | Item | Onde |
 |---|---|
 | Status de funcionamento de Rua Humaitá, 1467 e Rua Major Prado, 304 | `UNIDADES[].status` |
-| Cidade/UF dos endereços (não confirmado; não publicado) | `UNIDADES[].cidade` |
+| Cidade/UF da Rua Major Prado (Humaitá = Jaú/SP, conforme arte oficial) | `UNIDADES[].cidade` |
+| Telefones (14) 3622-5589 e (14) 3622-9648, vistos numa arte antiga: ainda valem? | `UNIDADES[].atendimento` |
+| Quais dos 26 sabores do catálogo continuam sendo produzidos; preços, se quiser exibir | `js/dados/catalogo-local.js` |
 | Horários, telefone/WhatsApp por unidade, modalidades | `UNIDADES[]` |
 | Unidade de Bauru (Boulevard Shopping): autorização e dados | `UNIDADES` → `bauru-boulevard` |
 | Número oficial do WhatsApp (para mensagem pré-preenchida) | `MARCA.whatsappNumero` |
 | Domínio institucional definitivo | `MARCA.siteUrl`, `index.html`, `robots.txt` |
-| Fotos reais de produtos, unidades e institucionais | `img/*` |
+| Fotos das unidades (fachada/interior) e originais em alta das artes | `img/*` |
 | Logotipo em vetor/alta resolução (o atual tem 409×354 px) | `img/identidade/` |
 | Texto institucional (história e posicionamento) | `index.html` `#sobre` |
 | Catálogo com preços confirmados ou via Balcão360 | `CATALOGO` / `BALCAO360` |

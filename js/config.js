@@ -14,6 +14,7 @@
  *
  * Detalhes: README.md e docs/INTEGRACAO_BALCAO360.md
  */
+import { CATEGORIAS, PRODUTOS, FOTOS_GALERIA } from "./dados/catalogo-local.js";
 
 /* ------------------------------------------------------------------ */
 /* Marca e canais oficiais                                             */
@@ -96,12 +97,13 @@ export const UNIDADES = [
     publicar: true,
     status: "a-confirmar", // TODO(cliente): confirmar se é loja em funcionamento
     nome: "Rua Humaitá",
-    cidade: null, // TODO(cliente): confirmar cidade (provavelmente Jaú/SP — não confirmado)
-    uf: null,
+    cidade: "Jaú", // fonte: arte oficial da marca ("Rua Humaitá, 1467 - Jaú")
+    uf: "SP",
     endereco: { logradouro: "Rua Humaitá, 1467", complemento: null, bairro: null, cep: null },
     mapaUrl: "https://www.google.com/maps/search/?api=1&query=Jociana+Bolos+Rua+Humait%C3%A1+1467",
     foto: null, // TODO(cliente): img/unidades/humaita.webp
     horarios: null, // TODO(cliente)
+    // TODO(cliente): uma arte antiga traz (14) 3622-5589 e (14) 3622-9648 — confirmar antes de publicar.
     atendimento: { whatsappUrl: null, whatsappNumero: null, telefone: null },
     modalidades: null,
     balcao360: { unidadeId: null, pedidoUrl: null },
@@ -161,10 +163,11 @@ export const UNIDADES = [
  */
 export const CATALOGO = {
   fonte: "local",
-  // Quando o Balcão360 estiver ativo, ESVAZIE esta lista para não duplicar cadastro.
+  // Lista transitória em js/dados/catalogo-local.js (artes oficiais da marca).
+  // Quando o Balcão360 estiver ativo, ESVAZIE essa lista para não duplicar cadastro.
   local: {
-    categorias: [], // TODO(cliente): ex.: { id: "bolos-festa", nome: "Bolos de festa" }
-    produtos: [], // TODO(cliente): somente produtos confirmados, com foto real
+    categorias: CATEGORIAS,
+    produtos: PRODUTOS,
   },
 };
 
@@ -172,7 +175,4 @@ export const CATALOGO = {
 /* Galeria institucional                                               */
 /* ------------------------------------------------------------------ */
 /** Fotos reais e autorizadas. Formato igual a `imagem` do produto. */
-export const GALERIA = [
-  // TODO(cliente): { src: "img/institucional/vitrine.jpg", webp: "img/institucional/vitrine.webp",
-  //                  largura: 1200, altura: 900, alt: "Descrição objetiva da foto" }
-];
+export const GALERIA = FOTOS_GALERIA;
