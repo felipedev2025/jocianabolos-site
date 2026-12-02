@@ -83,9 +83,10 @@ export function abrirPedido({ produto = null, categoria = null } = {}) {
   box.hidden = !produto;
   form.querySelector("[data-campo-oque]").hidden = !!produto;
   form.elements.oque.required = !produto;
-  form.elements.data.min = new Date().toISOString().slice(0, 10);
   preencherUnidades();
   dialog.showModal();
+  dialog.scrollTop = 0;
+  document.documentElement.classList.add("dialogo-aberto");
   (produto ? form.elements.nome : form.elements.oque).focus();
   return true;
 }
@@ -101,7 +102,7 @@ async function enviar(e) {
     oque: limpar(f.oque.value, 300),
     nome: limpar(f.nome.value, 80),
     quantidade: limpar(f.quantidade.value, 80),
-    data: dataBR(f.data.value),
+    data: dataBR(f.data.value) || limpar(f.data.value, 60),
     unidade: unidade?.endereco?.logradouro || null,
     obs: limpar(f.obs.value, 500),
   });
@@ -134,6 +135,7 @@ export function iniciarFormularioPedido() {
   form = dialog.querySelector("form");
   aviso = dialog.querySelector(".pedido-aviso");
   form.addEventListener("submit", enviar);
+  dialog.addEventListener("close", () => document.documentElement.classList.remove("dialogo-aberto"));
   dialog.querySelector(".pedido-fechar").addEventListener("click", () => dialog.close());
   // clique no fundo escuro fecha
   dialog.addEventListener("click", (e) => e.target === dialog && dialog.close());

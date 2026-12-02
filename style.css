@@ -439,7 +439,10 @@ h2 {
 /* ---------------- formulário de pedido ---------------- */
 .pedido-dialog {
   margin: auto; padding: 0; border: 1px solid rgba(212,175,106,.35); border-radius: 28px;
-  width: min(560px, calc(100vw - 24px)); max-height: calc(100dvh - 24px);
+  width: min(560px, calc(100vw - 24px));
+  max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px);
+  /* conteúdo maior que a tela (iPhone, teclado aberto): rola por dentro */
+  overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
   background: linear-gradient(180deg, #18120c, var(--fundo-3)); color: var(--creme);
   box-shadow: 0 30px 90px rgba(0,0,0,.7);
 }
@@ -468,7 +471,10 @@ h2 {
 .campo input::placeholder, .campo textarea::placeholder { color: rgba(246,236,217,.5); }
 .campo input:focus, .campo select:focus, .campo textarea:focus { outline: none; border-color: var(--ouro); box-shadow: 0 0 0 3px rgba(212,175,106,.25); }
 .campo select option { background: var(--fundo); }
-.campo input[type="date"] { color-scheme: dark; }
+.campo input, .campo select, .campo textarea { min-width: 0; max-width: 100%; display: block; -webkit-appearance: none; appearance: none; font-size: 16px; }
+.campo select { background-image: linear-gradient(45deg, transparent 50%, var(--creme) 50%), linear-gradient(135deg, var(--creme) 50%, transparent 50%); background-position: calc(100% - 22px) 50%, calc(100% - 16px) 50%; background-size: 6px 6px; background-repeat: no-repeat; padding-right: 44px; }
+.campo-duplo > * { min-width: 0; }
+.dialogo-aberto, .dialogo-aberto body { overflow: hidden; }
 .campo-duplo { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .pedido-aviso { min-height: 1.2em; font-size: 14px; color: var(--ouro-claro); }
 .pedido-aviso:empty { display: none; }
