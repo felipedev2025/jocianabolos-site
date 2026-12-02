@@ -26,7 +26,7 @@ style.css                  estilos (paleta da marca: preto #0d0a07, dourado #d4a
 main.js                    experiência 3D + cursor (isolada: se falhar, o resto do site funciona)
 js/
   config.js                ← ÚNICO arquivo de configuração (marca, WhatsApp, unidades, catálogo, Balcão360)
-  dados/catalogo-local.js  catálogo transitório (26 produtos + galeria, das artes oficiais da marca)
+  dados/catalogo-local.js  catálogo transitório (26 produtos + 12 fotos de galeria — portfólio de apresentação)
   app.js                   inicializa a interface (menu, revelação, componentes)
   lib/util.js              DOM seguro, validação de URL, preço, localStorage, <picture>
   services/balcao360.js    cliente da API e links públicos do Balcão360 (desativado)

@@ -3,8 +3,11 @@
  * pela Jociana Bolos no Instagram (fotos enviadas pelo responsável do projeto).
  *
  * - Nomes e descrições: somente o que está escrito nas próprias artes.
+ * - PORTFÓLIO DE APRESENTAÇÃO (decisão do responsável em 02/12/2026): os itens
+ *   serão revisados depois — basta apagar ou editar o objeto do produto aqui.
+ *   Para remover um produto, apague também img/produtos/<id>.{jpg,webp,avif}.
  * - Sem preços e com disponibilidade desconhecida (null): os posts são de
- *   2018–2021. TODO(cliente): confirmar quais sabores seguem no cardápio.
+ *   2018–2021. TODO(cliente): revisar a lista com a cliente.
  * - Quando o Balcão360 assumir o catálogo, esvaziar este arquivo.
  */
 export const CATEGORIAS = [
@@ -501,5 +504,53 @@ export const FOTOS_GALERIA = [
     "largura": 750,
     "altura": 750,
     "alt": "Garfo cortando fatia de bolo com morangos"
+  },
+  {
+    "src": "img/produtos/galeria-07.jpg",
+    "webp": "img/produtos/galeria-07.webp",
+    "avif": "img/produtos/galeria-07.avif",
+    "largura": 800,
+    "altura": 800,
+    "alt": "Bolo de Leite Ninho retangular com raspas de chocolate e cerejas"
+  },
+  {
+    "src": "img/produtos/galeria-08.jpg",
+    "webp": "img/produtos/galeria-08.webp",
+    "avif": "img/produtos/galeria-08.avif",
+    "largura": 750,
+    "altura": 750,
+    "alt": "Bolo de Leite Ninho redondo com raspas de chocolate e cerejas"
+  },
+  {
+    "src": "img/produtos/galeria-09.jpg",
+    "webp": "img/produtos/galeria-09.webp",
+    "avif": "img/produtos/galeria-09.avif",
+    "largura": 800,
+    "altura": 1000,
+    "alt": "Bolo Moranguete com calda de chocolate e morangos"
+  },
+  {
+    "src": "img/produtos/galeria-10.jpg",
+    "webp": "img/produtos/galeria-10.webp",
+    "avif": "img/produtos/galeria-10.avif",
+    "largura": 800,
+    "altura": 1000,
+    "alt": "Fatia de bolo Moranguete com morangos e raspas de chocolate"
+  },
+  {
+    "src": "img/produtos/galeria-11.jpg",
+    "webp": "img/produtos/galeria-11.webp",
+    "avif": "img/produtos/galeria-11.avif",
+    "largura": 800,
+    "altura": 800,
+    "alt": "Bolo de Leite Ninho acima de quatro bolos decorados"
+  },
+  {
+    "src": "img/produtos/galeria-12.jpg",
+    "webp": "img/produtos/galeria-12.webp",
+    "avif": "img/produtos/galeria-12.avif",
+    "largura": 800,
+    "altura": 800,
+    "alt": "Fatia de bolo de chocolate diet com morango"
   }
 ];
