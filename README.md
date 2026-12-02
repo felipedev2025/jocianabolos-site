@@ -7,7 +7,7 @@ central dos dados. Veja [`docs/INTEGRACAO_BALCAO360.md`](docs/INTEGRACAO_BALCAO3
 
 A experiência visual é **"surreal, encantadora e perturbadora"**: um bolo 3D em WebGL flutua,
 escorre cobertura e tem um olho que acompanha o visitante. Ao rolar, as camadas se separam e outros
-olhos se abrem. O cursor também é um olho.
+olhos se abrem. O cursor também é um olho. As cores seguem o logotipo oficial: preto e dourado.
 
 ## Stack
 
@@ -22,7 +22,7 @@ olhos se abrem. O cursor também é um olho.
 ```
 index.html                 página única (hero, sobre, produtos, cardápio, encomendas, unidades, contato)
 privacidade.html           política de privacidade do site
-style.css                  estilos (paleta: ameixa #2a0f24, rosa #ff8fb8, creme #fff1e6, cereja #e8264f, menta #9ff0d4)
+style.css                  estilos (paleta da marca: preto #0d0a07, dourado #d4af6a / #f1d9a0 / #9c7434, creme #f6ecd9)
 main.js                    experiência 3D + cursor (isolada: se falhar, o resto do site funciona)
 js/
   config.js                ← ÚNICO arquivo de configuração (marca, WhatsApp, unidades, catálogo, Balcão360)

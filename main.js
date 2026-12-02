@@ -60,18 +60,18 @@ function iniciar3D(renderer) {
   renderer.outputColorSpace = THREE.SRGBColorSpace;
 
   const scene = new THREE.Scene();
-  scene.fog = new THREE.FogExp2(0x2a0f24, 0.055);
+  scene.fog = new THREE.FogExp2(0x0d0a07, 0.055);
   const camera = new THREE.PerspectiveCamera(38, innerWidth / innerHeight, 0.1, 100);
   camera.position.set(0, 1.2, 10);
 
-  scene.add(new THREE.HemisphereLight(0xffe6f0, 0x3a0d2c, 1.1));
+  scene.add(new THREE.HemisphereLight(0xfff1dc, 0x2a1a0c, 1.1));
   const key = new THREE.DirectionalLight(0xfff4e8, 2.2);
   key.position.set(4, 6, 5);
   scene.add(key);
-  const rim = new THREE.PointLight(0xff3d7f, 30, 20);
+  const rim = new THREE.PointLight(0xffb347, 30, 20);
   rim.position.set(-4, 2, -3);
   scene.add(rim);
-  const under = new THREE.PointLight(0x9ff0d4, 12, 12);
+  const under = new THREE.PointLight(0xf1d9a0, 10, 12);
   under.position.set(0, -3, 3);
   scene.add(under);
 
@@ -100,9 +100,9 @@ function iniciar3D(renderer) {
   scene.add(cake);
 
   const tiers = [
-    { r: 1.9, h: 1.1, color: 0xffd3e2, frost: 0xff8fb8 },
-    { r: 1.4, h: 0.95, color: 0xfff1e6, frost: 0xe8264f },
-    { r: 0.95, h: 0.8, color: 0xffd3e2, frost: 0xfff1e6 },
+    { r: 1.9, h: 1.1, color: 0xf3e6cf, frost: 0x4a2c1a },
+    { r: 1.4, h: 0.95, color: 0xf8eedc, frost: 0xc9a050 },
+    { r: 0.95, h: 0.8, color: 0xf3e6cf, frost: 0x4a2c1a },
   ];
   const tierGroups = [];
   const dripSets = []; // um InstancedMesh por andar (antes: 1 malha por gota)
@@ -112,7 +112,7 @@ function iniciar3D(renderer) {
   const DRIP_R = 0.065;
   const dripGeo = new THREE.CapsuleGeometry(DRIP_R, 1, 6, 12);
   const pearlGeo = new THREE.SphereGeometry(0.075, 16, 12);
-  const pearlMat = new THREE.MeshPhysicalMaterial({ color: 0xfff7f0, roughness: 0.1, iridescence: 1, clearcoat: 1 });
+  const pearlMat = new THREE.MeshPhysicalMaterial({ color: 0xe2c07a, roughness: 0.22, metalness: 0.85, clearcoat: 1 });
   const bodyMats = new Map();
   const tmpM = new THREE.Matrix4();
   const dummy = new THREE.Object3D();
@@ -185,10 +185,10 @@ function iniciar3D(renderer) {
   };
   const eyeMat = {
     ball: new THREE.MeshPhysicalMaterial({ color: 0xfffaf5, roughness: 0.08, clearcoat: 1 }),
-    iris: new THREE.MeshPhysicalMaterial({ color: 0x1d8f6e, roughness: 0.3, clearcoat: 1, emissive: 0x0a3328 }),
+    iris: new THREE.MeshPhysicalMaterial({ color: 0xb07a2a, roughness: 0.3, clearcoat: 1, emissive: 0x3a2208 }),
     pupil: new THREE.MeshBasicMaterial({ color: 0x050102 }),
     glint: new THREE.MeshBasicMaterial({ color: 0xffffff }),
-    lid: new THREE.MeshPhysicalMaterial({ color: 0xff8fb8, roughness: 0.2, clearcoat: 1, side: THREE.DoubleSide }),
+    lid: new THREE.MeshPhysicalMaterial({ color: 0xd4af6a, roughness: 0.25, metalness: 0.7, clearcoat: 1, side: THREE.DoubleSide }),
   };
 
   function makeEye(size) {
@@ -243,7 +243,7 @@ function iniciar3D(renderer) {
   );
   sprinkles.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
   sprinkles.frustumCulled = false;
-  const palette = [0xff8fb8, 0xe8264f, 0x9ff0d4, 0xfff1e6, 0xffd166, 0xb48cff].map((c) => new THREE.Color(c));
+  const palette = [0xd4af6a, 0xf1d9a0, 0x9c7434, 0xf6ecd9, 0x4a2c1a, 0xe8c987].map((c) => new THREE.Color(c));
   const sprData = [];
   for (let i = 0; i < SPR; i++) {
     sprData.push({
@@ -540,7 +540,7 @@ function iniciarCursor() {
       if (!reduceMotion && Math.random() < 0.35 && blobs.length < 80) {
         blobs.push({
           x: e.clientX + (Math.random() - 0.5) * 10, y: e.clientY, r: 3 + Math.random() * 5, vy: 0, len: 0, life: 1,
-          c: ["#ff8fb8", "#e8264f", "#fff1e6"][Math.floor(Math.random() * 3)],
+          c: ["#d4af6a", "#9c7434", "#f6ecd9"][Math.floor(Math.random() * 3)],
         });
       }
       acordar();
@@ -590,13 +590,13 @@ function iniciarCursor() {
       emMovimento = Math.abs(cur.x - cur.sx) + Math.abs(cur.y - cur.sy) > 0.2 || Math.abs(cur.hover - hoverS) > 0.01;
       // o cursor é um olhinho
       const R = 14 + hoverS * 16;
-      ctx.fillStyle = "#fff1e6";
+      ctx.fillStyle = "#f6ecd9";
       ctx.beginPath();
       ctx.ellipse(cur.sx, cur.sy, R, R * (0.65 + hoverS * 0.35), 0, 0, Math.PI * 2);
       ctx.fill();
       const dx = (cur.x - cur.sx) * 0.4;
       const dy = (cur.y - cur.sy) * 0.4;
-      ctx.fillStyle = "#1d8f6e";
+      ctx.fillStyle = "#b07a2a";
       ctx.beginPath();
       ctx.arc(cur.sx + dx, cur.sy + dy, R * 0.45, 0, Math.PI * 2);
       ctx.fill();
