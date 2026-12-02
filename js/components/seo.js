@@ -29,7 +29,8 @@ export function iniciarSeo() {
       },
     };
     if (site) no.url = `${site.replace(/\/$/, "")}/#unidades`;
-    if (u.atendimento?.telefone) no.telephone = u.atendimento.telefone;
+    const tel = [u.atendimento?.telefone].flat().find((t) => typeof t === "string");
+    if (tel) no.telephone = tel;
     const mapa = urlSegura(u.mapaUrl);
     if (mapa) no.hasMap = mapa;
     return no;

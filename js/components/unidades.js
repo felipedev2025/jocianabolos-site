@@ -49,7 +49,7 @@ export function renderUnidades(container, { acaoPedido } = {}) {
     const mapa = urlSegura(u.mapaUrl);
     const foto = imagemResponsiva(u.foto, { classe: "unidade-foto" });
     const acao = u.status === "ativa" && acaoPedido ? acaoPedido(u) : null;
-    const tel = typeof u.atendimento?.telefone === "string" ? u.atendimento.telefone : null;
+    const tels = [u.atendimento?.telefone].flat().filter((t) => typeof t === "string" && t.trim());
     return el(
       "li",
       { class: "unidade", "data-com-foto": foto ? "" : null, "data-unidade": u.id },
@@ -76,7 +76,7 @@ export function renderUnidades(container, { acaoPedido } = {}) {
           "p",
           { class: "unidade-acoes" },
           mapa ? el("a", { href: mapa, target: "_blank", rel: "noopener", class: "link-seta" }, "Abrir no mapa", el("span", { class: "sr-only", text: ` (${u.nome}, abre em nova aba)` })) : null,
-          tel ? el("a", { href: `tel:${tel.replace(/[^\d+]/g, "")}`, class: "link-seta" }, `Ligar: ${tel}`) : null,
+          tels.map((t) => el("a", { href: `tel:+55${t.replace(/\D/g, "")}`, class: "link-seta" }, `Ligar ${t}`)),
           acao ? el("a", { href: acao.href, target: "_blank", rel: "noopener", class: "botao botao-pequeno" }, acao.rotulo) : null
         )
       )

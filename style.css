@@ -526,6 +526,7 @@ h2 {
 .rodape ul { list-style: none; display: grid; gap: 2px; align-content: start; }
 .rodape ul a { text-decoration: none; display: inline-flex; min-height: 40px; align-items: center; color: var(--texto-suave); font-size: 15px; }
 .rodape ul a:hover { color: var(--ouro); }
+.rodape-horario { font-size: 14px; color: var(--ouro-claro); padding: 8px 0 4px; }
 .rodape-txt { margin-top: 8px; color: var(--texto-suave); font-size: 15px; }
 .rodape-fim {
   max-width: 1320px; margin: 40px auto 0; padding-top: 20px; border-top: 1px solid var(--linha);

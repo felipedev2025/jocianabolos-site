@@ -28,6 +28,8 @@ export const MARCA = {
   // com a mensagem montada pelo formulário (js/components/formulario-pedido.js).
   whatsappNumero: "551441032571",
   whatsappExibicao: "(14) 4103-2571",
+  // Texto do perfil do WhatsApp Business ("Atendimento das 9 às 18"); dias não informados.
+  atendimentoWhatsapp: "Atendimento pelo WhatsApp das 9h às 18h",
   // Link usado sem JavaScript e como reserva. (Antigo: https://bit.ly/jocianabolos)
   whatsappUrl: "https://wa.me/551441032571",
   // TODO(dominio): domínio institucional definitivo (ex.: "https://www.jocianabolos.com.br").
@@ -98,14 +100,15 @@ export const UNIDADES = [
     publicar: true,
     status: "a-confirmar", // TODO(cliente): confirmar se é loja em funcionamento
     nome: "Rua Humaitá",
-    cidade: "Jaú", // fonte: arte oficial da marca ("Rua Humaitá, 1467 - Jaú")
+    // fonte: perfil do WhatsApp Business da marca ("Rua Humaitá, 1467 - Centro - Jaú")
+    cidade: "Jaú",
     uf: "SP",
-    endereco: { logradouro: "Rua Humaitá, 1467", complemento: null, bairro: null, cep: null },
+    endereco: { logradouro: "Rua Humaitá, 1467", complemento: null, bairro: "Centro", cep: null },
     mapaUrl: "https://www.google.com/maps/search/?api=1&query=Jociana+Bolos+Rua+Humait%C3%A1+1467",
     foto: null, // TODO(cliente): img/unidades/humaita.webp
     horarios: null, // TODO(cliente)
-    // TODO(cliente): uma arte antiga traz (14) 3622-5589 e (14) 3622-9648 — confirmar antes de publicar.
-    atendimento: { whatsappUrl: null, whatsappNumero: null, telefone: null },
+    // telefones da foto de perfil do WhatsApp Business da marca (vista em 02/12/2026)
+    atendimento: { whatsappUrl: null, whatsappNumero: null, telefone: ["(14) 3622-5589", "(14) 3622-9648"] },
     modalidades: null,
     balcao360: { unidadeId: null, pedidoUrl: null },
   },
