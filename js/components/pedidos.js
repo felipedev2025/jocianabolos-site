@@ -6,7 +6,7 @@
  *   2. link público de pedidos da unidade no Balcão360
  *   3. link público geral de pedidos do Balcão360
  *   4. WhatsApp da unidade
- *   5. WhatsApp oficial (https://bit.ly/jocianabolos)  <- sempre funciona
+ *   5. WhatsApp oficial (MARCA.whatsappNumero → wa.me)  <- sempre funciona
  *
  * O site NÃO processa pagamento, não guarda carrinho e não calcula frete:
  * isso é responsabilidade do Balcão360 / atendimento.
@@ -42,7 +42,7 @@ export function canalPedido({ unidade = unidadeSelecionada(), produto = null } =
   }
   const msg = mensagem({ unidade, produto });
   const daUnidade = unidade && linkWhatsapp(unidade.atendimento?.whatsappNumero, unidade.atendimento?.whatsappUrl, msg);
-  const href = daUnidade || linkWhatsapp(MARCA.whatsappNumero, MARCA.whatsappUrl, msg) || "https://bit.ly/jocianabolos";
+  const href = daUnidade || linkWhatsapp(MARCA.whatsappNumero, MARCA.whatsappUrl, msg) || "https://wa.me/551441032571";
   return { href, rotulo: "Pedir pelo WhatsApp", tipo: "whatsapp" };
 }
 

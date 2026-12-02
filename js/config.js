@@ -23,12 +23,13 @@ export const MARCA = {
   nome: "Jociana Bolos",
   instagramUrl: "https://www.instagram.com/jocianabolos/",
   instagramUsuario: "@jocianabolos",
-  // Canal oficial de pedidos informado pela cliente (redireciona ao WhatsApp).
-  whatsappUrl: "https://bit.ly/jocianabolos",
-  // TODO(cliente): número oficial em formato internacional, só dígitos
-  // (ex.: "5514999999999"). Quando preenchido, os botões de produto abrem o
-  // WhatsApp com mensagem pré-preenchida (wa.me). Enquanto null, usa whatsappUrl.
-  whatsappNumero: null,
+  // WhatsApp oficial informado pelo responsável em 02/12/2026: +55 (14) 4103-2571.
+  // Com o número preenchido, todos os pedidos abrem wa.me direto na conversa,
+  // com a mensagem montada pelo formulário (js/components/formulario-pedido.js).
+  whatsappNumero: "551441032571",
+  whatsappExibicao: "(14) 4103-2571",
+  // Link usado sem JavaScript e como reserva. (Antigo: https://bit.ly/jocianabolos)
+  whatsappUrl: "https://wa.me/551441032571",
   // TODO(dominio): domínio institucional definitivo (ex.: "https://www.jocianabolos.com.br").
   // Usado em JSON-LD. NÃO usar jocianabolos.balcao360.online (é o ERP).
   siteUrl: null,

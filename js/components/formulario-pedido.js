@@ -6,7 +6,7 @@
  * - O WhatsApp não permite anexar imagem por link; a mensagem leva o LINK da
  *   foto do bolo, que o app costuma exibir como miniatura.
  * - Sem MARCA.whatsappNumero configurado: copia a mensagem e abre o link
- *   oficial (bit.ly), avisando o cliente para colar o texto.
+ *   oficial (MARCA.whatsappUrl), avisando o cliente para colar o texto.
  */
 import { MARCA } from "../config.js";
 import { el, urlSegura, caminhoImagem, imagemResponsiva } from "../lib/util.js";
@@ -122,7 +122,7 @@ async function enviar(e) {
   aviso.textContent = copiado
     ? "Mensagem copiada! Cole na conversa do WhatsApp que vai abrir."
     : "Abrindo o WhatsApp… conte na conversa o que você escolheu.";
-  window.open(urlSegura(MARCA.whatsappUrl) || "https://bit.ly/jocianabolos", "_blank", "noopener");
+  window.open(urlSegura(MARCA.whatsappUrl) || "https://wa.me/551441032571", "_blank", "noopener");
 }
 
 export function iniciarFormularioPedido() {
