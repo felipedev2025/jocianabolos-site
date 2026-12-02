@@ -3,33 +3,104 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Jociana Bolos — sua comemoração muito mais doce</title>
-  <meta name="description" content="Jociana Bolos: bolos para comemorações. Rua Humaitá, 1467 e Rua Major Prado, 304. Peça pelo WhatsApp." />
+  <title>Jociana Bolos — bolos artesanais para a sua comemoração</title>
+  <meta name="description" content="Jociana Bolos: bolos para comemorações, feitos à mão. Veja nossos endereços e faça seu pedido pelo WhatsApp." />
   <meta name="theme-color" content="#2a0f24" />
+  <meta name="color-scheme" content="dark" />
+  <!-- TODO(dominio): adicionar <link rel="canonical"> e og:url quando o domínio institucional for confirmado. -->
+
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="Jociana Bolos" />
+  <meta property="og:title" content="Jociana Bolos — sua comemoração muito mais doce" />
+  <meta property="og:description" content="Bolos para comemorações, feitos à mão. Faça seu pedido pelo WhatsApp." />
+  <!-- TODO(dominio): o Facebook exige URL absoluta em og:image; trocar pelo domínio definitivo. -->
+  <meta property="og:image" content="img/identidade/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Bolo surreal de três andares, com um olho no topo, sobre fundo ameixa." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Jociana Bolos — sua comemoração muito mais doce" />
+  <meta name="twitter:description" content="Bolos para comemorações, feitos à mão. Faça seu pedido pelo WhatsApp." />
+  <meta name="twitter:image" content="img/identidade/og-image.jpg" />
+
+  <link rel="icon" href="img/identidade/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="img/identidade/apple-touch-icon.png" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;1,9..144,400;1,9..144,800&family=Space+Grotesk:wght@400;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;1,9..144,400;1,9..144,800&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+  <link rel="modulepreload" href="js/config.js" />
+
+  <script>document.documentElement.classList.add("js");</script>
+  <!-- Somente dados verificados. Unidades confirmadas recebem um nó Bakery via js/components/seo.js. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Jociana Bolos",
+    "alternateName": "Bolos Jociana",
+    "foundingDate": "1991",
+    "sameAs": ["https://www.instagram.com/jocianabolos/"]
+  }
+  </script>
 </head>
 <body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
   <canvas id="cake" aria-hidden="true"></canvas>
   <canvas id="drips" aria-hidden="true"></canvas>
   <div class="grain" aria-hidden="true"></div>
 
+  <!-- Arte estática: aparece quando WebGL/JS não está disponível -->
+  <svg class="arte-fallback" aria-hidden="true" viewBox="0 0 400 420" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="200" cy="400" rx="150" ry="12" fill="#12050f" opacity=".6" />
+    <rect x="55" y="290" width="290" height="100" rx="16" fill="#ffd3e2" />
+    <path d="M55 300 q0-14 16-14 h258 q16 0 16 14 v14 c-12 0-12 26-24 26 s-12-24-24-24-12 40-24 40-12-30-24-30-12 22-24 22-12-34-24-34-12 26-24 26-12-18-24-18-12 30-24 30-12-24-24-24-12 14-24 14z" fill="#ff8fb8" />
+    <rect x="95" y="195" width="210" height="90" rx="14" fill="#fff1e6" />
+    <path d="M95 205 q0-12 14-12 h182 q14 0 14 12 v12 c-10 0-10 30-21 30 s-10-20-21-20-10 34-21 34-10-26-21-26-10 18-21 18-10-28-21-28-10 22-21 22-10-16-21-16-10 26-21 26z" fill="#e8264f" />
+    <rect x="135" y="115" width="130" height="78" rx="12" fill="#ffd3e2" />
+    <path d="M135 124 q0-11 12-11 h106 q12 0 12 11 v10 c-9 0-9 22-18 22 s-9-16-18-16-9 24-18 24-9-18-18-18-9 14-18 14-9-20-18-20z" fill="#fff1e6" />
+    <circle cx="200" cy="72" r="46" fill="#fffaf5" />
+    <circle cx="206" cy="78" r="24" fill="#1d8f6e" />
+    <circle cx="206" cy="78" r="12" fill="#050102" />
+    <circle cx="214" cy="68" r="4" fill="#fff" />
+    <path d="M154 70 a46 46 0 0 1 92 0 q-46 -26 -92 0z" fill="#ff8fb8" />
+  </svg>
+
   <header class="top">
-    <span class="logo">Jociana<em>Bolos</em></span>
-    <a class="pill" href="https://bit.ly/jocianabolos" target="_blank" rel="noopener">Pedir no WhatsApp</a>
+    <a class="logo" href="#inicio"><picture><source srcset="img/identidade/logo-jociana.webp" type="image/webp" /><img class="logo-img" src="img/identidade/logo-jociana.png" width="333" height="144" alt="Bolos Jociana, desde 1991 — início" fetchpriority="high" /></picture></a>
+    <nav class="nav" aria-label="Principal">
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">
+        <span class="menu-icone" aria-hidden="true"></span><span class="menu-txt">Menu</span>
+      </button>
+      <ul id="menu" class="menu">
+        <li><a href="#inicio">Início</a></li>
+        <li><a href="#produtos">Nossos produtos</a></li>
+        <li><a href="#cardapio">Cardápio</a></li>
+        <li><a href="#encomendas">Encomendas</a></li>
+        <li><a href="#unidades">Nossas unidades</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+    <a class="pill" data-pedido href="https://bit.ly/jocianabolos" target="_blank" rel="noopener">Fazer pedido<span class="sr-only"> (abre em nova aba)</span></a>
   </header>
 
-  <main>
-    <section class="hero">
-      <p class="kicker">confeitaria · desde sempre · para sempre</p>
-      <h1>
+  <main id="conteudo">
+    <section class="hero" id="inicio" aria-labelledby="titulo-hero">
+      <p class="kicker">confeitaria artesanal · desde 1991</p>
+      <h1 id="titulo-hero">
         <span class="line">Sua comemoração</span>
         <span class="line"><em>muito mais</em></span>
         <span class="line melt" data-text="doce.">doce.</span>
       </h1>
-      <p class="scroll-hint">role devagar. ele está olhando.</p>
+      <p class="hero-lead">Bolos para aniversários, casamentos, chás e qualquer dia que mereça festa — montados à mão, camada por camada.</p>
+      <div class="hero-ctas">
+        <a class="botao" data-pedido href="https://bit.ly/jocianabolos" target="_blank" rel="noopener">Fazer pedido<span class="sr-only"> (abre em nova aba)</span></a>
+        <a class="botao botao-contorno" href="#produtos">Conhecer os produtos</a>
+      </div>
+      <p class="scroll-hint" aria-hidden="true">role devagar. ele está olhando.</p>
     </section>
 
     <div class="marquee" aria-hidden="true">
@@ -39,54 +110,154 @@
       </div>
     </div>
 
-    <section class="chapter" id="sobre">
+    <section class="chapter" id="sobre" aria-labelledby="titulo-sobre">
       <div class="card">
-        <p class="num">01</p>
-        <h2>Bolos que <em>olham de volta</em>.</h2>
+        <p class="num">01 · Sobre a Jociana · desde 1991</p>
+        <h2 id="titulo-sobre">Bolos que <em>olham de volta</em>.</h2>
+        <!-- TODO(cliente): história da marca, posicionamento e apresentação da confeitaria.
+             Ano de fundação (1991) confirmado pelo logotipo oficial. Não incluir prêmios ou ingredientes sem confirmação. -->
         <p>Cada camada é montada à mão, recheada sem economia e coberta com o tipo de cuidado que só aparece em festa de verdade. Aniversário, casamento, chá, segunda-feira difícil: o bolo certo muda o dia.</p>
       </div>
     </section>
 
-    <section class="chapter right" id="camadas">
+    <section class="chapter right" id="camadas" aria-labelledby="titulo-camadas">
       <div class="card">
-        <p class="num">02</p>
-        <h2>Camada por camada, <em>ele se abre</em>.</h2>
+        <p class="num">02 · Do seu jeito</p>
+        <h2 id="titulo-camadas">Camada por camada, <em>ele se abre</em>.</h2>
         <p>Massa macia, recheio generoso, cobertura que escorre do jeito certo. Você escolhe o sabor, o tamanho e o tema. A gente faz o resto parecer impossível.</p>
       </div>
     </section>
 
-    <section class="chapter" id="lojas">
-      <div class="card">
-        <p class="num">03</p>
-        <h2>Duas lojas. <em>Um só vício.</em></h2>
-        <ul class="stores">
-          <li>
-            <span class="pin">●</span>
-            <div><strong>Rua Humaitá, 1467</strong>
-              <a href="https://www.google.com/maps/search/?api=1&query=Jociana+Bolos+Rua+Humait%C3%A1+1467" target="_blank" rel="noopener">abrir no mapa →</a></div>
+    <!-- Zona comercial: fundo opaco; o WebGL pausa enquanto ela cobre a tela -->
+    <div class="loja" id="loja">
+      <section class="secao" id="produtos" aria-labelledby="titulo-produtos">
+        <div class="secao-cab">
+          <p class="num">03 · Nossos produtos</p>
+          <h2 id="titulo-produtos">Feitos para <em>comemorar</em>.</h2>
+          <p class="secao-intro">Bolos de festa montados sob encomenda, com sabor, tamanho e tema escolhidos por você.</p>
+        </div>
+        <ul class="vitrine" id="vitrine-categorias" hidden></ul>
+        <!-- Ocasiões citadas no texto institucional já publicado; some quando o catálogo tiver categorias -->
+        <ul class="ocasioes" id="ocasioes">
+          <li><span class="ocasiao-nome">Aniversários</span><span class="ocasiao-txt">O bolo que vira assunto da festa.</span></li>
+          <li><span class="ocasiao-nome">Casamentos</span><span class="ocasiao-txt">Andares, cobertura e o cuidado que o dia pede.</span></li>
+          <li><span class="ocasiao-nome">Chás</span><span class="ocasiao-txt">Revelação, bebê, bar ou cozinha.</span></li>
+          <li><span class="ocasiao-nome">Qualquer dia</span><span class="ocasiao-txt">Segunda-feira difícil também conta.</span></li>
+        </ul>
+        <div class="galeria" id="galeria" hidden>
+          <h3 class="sr-only">Fotos da Jociana Bolos</h3>
+          <ul class="galeria-grade"></ul>
+        </div>
+      </section>
+
+      <section class="secao" id="cardapio" aria-labelledby="titulo-cardapio">
+        <div class="secao-cab">
+          <p class="num">04 · Cardápio</p>
+          <h2 id="titulo-cardapio">Escolha o <em>seu</em>.</h2>
+        </div>
+        <div class="catalogo" id="catalogo" data-estado="vazio">
+          <div class="catalogo-barra" hidden>
+            <label class="busca">
+              <span class="sr-only">Buscar no cardápio</span>
+              <input type="search" placeholder="Buscar sabor ou produto" autocomplete="off" />
+            </label>
+            <div class="chips" role="group" aria-label="Filtrar por categoria"></div>
+            <label class="alternar"><input type="checkbox" /> <span>Só disponíveis</span></label>
+          </div>
+          <p class="catalogo-status" role="status" aria-live="polite"></p>
+          <ul class="catalogo-grade"></ul>
+          <div class="catalogo-vazio">
+            <p class="vazio-titulo">Cardápio sob medida.</p>
+            <p data-msg>Sabores, tamanhos e valores são combinados diretamente com a nossa equipe. Chame no WhatsApp e conte o que você está comemorando.</p>
+            <p class="vazio-acoes">
+              <a class="botao" data-pedido href="https://bit.ly/jocianabolos" target="_blank" rel="noopener">Consultar pelo WhatsApp<span class="sr-only"> (abre em nova aba)</span></a>
+              <a class="botao botao-contorno" data-balcao360="cardapio" href="#cardapio" target="_blank" rel="noopener" hidden>Ver cardápio online</a>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="secao" id="encomendas" aria-labelledby="titulo-encomendas">
+        <div class="secao-cab">
+          <p class="num">05 · Encomendas</p>
+          <h2 id="titulo-encomendas">Como <em>pedir</em>.</h2>
+        </div>
+        <ol class="passos">
+          <li><strong>Conte a ocasião.</strong> Aniversário, casamento, chá ou só vontade.</li>
+          <li><strong>Escolha do seu jeito.</strong> Sabor, tamanho e tema do bolo.</li>
+          <li><strong>Fale com a gente.</strong> O pedido é feito direto com a nossa equipe.</li>
+          <li><strong>Combine os detalhes.</strong> Disponibilidade, valores, retirada e prazos são confirmados no atendimento.</li>
+        </ol>
+        <div class="pedido-box">
+          <div class="seletor-unidade" id="seletor-unidade-box" hidden></div>
+          <p class="pedido-acoes">
+            <a class="botao botao-grande" data-pedido="rotulo" href="https://bit.ly/jocianabolos" target="_blank" rel="noopener"><span data-rotulo>Fazer pedido pelo WhatsApp</span><span class="sr-only"> (abre em nova aba)</span></a>
+            <a class="botao botao-contorno" data-balcao360="pedidos" href="#encomendas" target="_blank" rel="noopener" hidden>Pedir online</a>
+          </p>
+        </div>
+      </section>
+
+      <section class="secao" id="unidades" aria-labelledby="titulo-unidades">
+        <div class="secao-cab">
+          <p class="num">06 · Nossas unidades</p>
+          <h2 id="titulo-unidades">Onde <em>encontrar</em>.</h2>
+        </div>
+        <!-- Conteúdo estático para quem está sem JavaScript; js/components/unidades.js substitui a partir de js/config.js -->
+        <ul class="unidades" id="lista-unidades">
+          <li class="unidade">
+            <div class="unidade-corpo">
+              <h3>Rua Humaitá</h3>
+              <p class="unidade-endereco">Rua Humaitá, 1467</p>
+              <p class="unidade-acoes"><a class="link-seta" href="https://www.google.com/maps/search/?api=1&amp;query=Jociana+Bolos+Rua+Humait%C3%A1+1467" target="_blank" rel="noopener">Abrir no mapa</a></p>
+            </div>
           </li>
-          <li>
-            <span class="pin">●</span>
-            <div><strong>Rua Major Prado, 304</strong>
-              <a href="https://www.google.com/maps/search/?api=1&query=Jociana+Bolos+Rua+Major+Prado+304" target="_blank" rel="noopener">abrir no mapa →</a></div>
+          <li class="unidade">
+            <div class="unidade-corpo">
+              <h3>Rua Major Prado</h3>
+              <p class="unidade-endereco">Rua Major Prado, 304</p>
+              <p class="unidade-acoes"><a class="link-seta" href="https://www.google.com/maps/search/?api=1&amp;query=Jociana+Bolos+Rua+Major+Prado+304" target="_blank" rel="noopener">Abrir no mapa</a></p>
+            </div>
           </li>
         </ul>
-      </div>
-    </section>
+      </section>
+    </div>
 
-    <section class="finale">
-      <h2 class="big">Peça o seu<br /><em>antes que ele pisque.</em></h2>
-      <a class="cta" href="https://bit.ly/jocianabolos" target="_blank" rel="noopener">
-        <span>Fazer pedido pelo WhatsApp</span>
+    <section class="finale" id="contato" aria-labelledby="titulo-contato">
+      <h2 class="big" id="titulo-contato">Peça o seu<br /><em>antes que ele pisque.</em></h2>
+      <a class="cta" data-pedido="rotulo" href="https://bit.ly/jocianabolos" target="_blank" rel="noopener">
+        <span data-rotulo>Fazer pedido pelo WhatsApp</span><span class="sr-only"> (abre em nova aba)</span>
       </a>
-      <a class="ig" href="https://www.instagram.com/jocianabolos/" target="_blank" rel="noopener">@jocianabolos</a>
+      <a class="ig" href="https://www.instagram.com/jocianabolos/" target="_blank" rel="noopener">@jocianabolos<span class="sr-only"> no Instagram (abre em nova aba)</span></a>
     </section>
   </main>
 
-  <footer>
-    <p>© <span id="y"></span> Jociana Bolos · Rua Humaitá, 1467 · Rua Major Prado, 304</p>
+  <footer class="rodape">
+    <div class="rodape-grade">
+      <div>
+        <p class="logo logo-rodape"><picture><source srcset="img/identidade/logo-jociana.webp" type="image/webp" /><img class="logo-img" src="img/identidade/logo-jociana.png" width="333" height="144" alt="Bolos Jociana, desde 1991" loading="lazy" /></picture></p>
+        <p class="rodape-txt">Bolos para comemorações, feitos à mão desde 1991.</p>
+      </div>
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="#produtos">Nossos produtos</a></li>
+          <li><a href="#cardapio">Cardápio</a></li>
+          <li><a href="#encomendas">Encomendas</a></li>
+          <li><a href="#unidades">Nossas unidades</a></li>
+          <li><a href="privacidade.html">Privacidade</a></li>
+        </ul>
+      </nav>
+      <ul class="rodape-canais">
+        <li><a data-pedido href="https://bit.ly/jocianabolos" target="_blank" rel="noopener">WhatsApp<span class="sr-only"> (abre em nova aba)</span></a></li>
+        <li><a href="https://www.instagram.com/jocianabolos/" target="_blank" rel="noopener">Instagram<span class="sr-only"> (abre em nova aba)</span></a></li>
+      </ul>
+    </div>
+    <p class="rodape-fim">
+      <span>© <span data-ano>2026</span> Jociana Bolos</span>
+      <a class="selo-tec" data-selo-balcao360 href="https://balcao360.online" target="_blank" rel="noopener">Tecnologia Balcão360</a>
+    </p>
   </footer>
 
+  <script type="module" src="js/app.js"></script>
   <script type="module" src="main.js"></script>
 </body>
 </html>
