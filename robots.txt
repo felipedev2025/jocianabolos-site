@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+# TODO(dominio): quando o domínio institucional for confirmado, publicar
+# sitemap.xml (modelo em docs/modelos/sitemap.xml) e descomentar:
+# Sitemap: https://DOMINIO-DEFINITIVO/sitemap.xml
