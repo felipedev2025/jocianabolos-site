@@ -77,6 +77,10 @@ O arquivo `.nojekyll` desativa o processamento Jekyll.
 - `MARCA.whatsappNumero` (opcional, só dígitos com DDI) faz os botões abrirem `wa.me` com a mensagem
   "Olá! Vim pelo site…" já preenchida, incluindo produto e unidade.
 - O HTML já sai com os links apontando para o WhatsApp oficial, então funciona mesmo sem JavaScript.
+- **Formulário de pedido** (`js/components/formulario-pedido.js`): os botões "Pedir" e "Fazer pedido" abrem um
+  formulário (bolo já escolhido, nome, quantidade, data, unidade, observações) que monta a mensagem e abre
+  `wa.me/<número>` direto na conversa da Jociana, com o link da foto do bolo. Nada é armazenado.
+  **Exige `MARCA.whatsappNumero`**; sem ele, a mensagem é copiada e o cliente vai pelo `bit.ly` (colando o texto).
 
 ### Unidades
 Cada item de `UNIDADES` tem `id`, `publicar`, `status`, `nome`, `cidade`, `uf`, `endereco`, `mapaUrl`, `foto`,

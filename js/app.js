@@ -9,6 +9,7 @@ import { iniciarCatalogo } from "./components/catalogo.js";
 import { iniciarGaleria } from "./components/galeria.js";
 import { iniciarSeo } from "./components/seo.js";
 import { canalPedido } from "./components/pedidos.js";
+import { iniciarFormularioPedido } from "./components/formulario-pedido.js";
 
 /* ---------- navegação ---------- */
 function iniciarNavegacao() {
@@ -73,6 +74,7 @@ function iniciar() {
   document.querySelectorAll("[data-selo-balcao360]").forEach((n) => (n.hidden = !MARCA.exibirSeloBalcao360));
 
   iniciarNavegacao();
+  iniciarFormularioPedido();
   iniciarRevelacao();
   iniciarPedidos();
   renderUnidades(document.getElementById("lista-unidades"), {

@@ -15,6 +15,7 @@ import { MARCA } from "../config.js";
 import { urlSegura } from "../lib/util.js";
 import { integracaoAtiva, urlPublica, linkPedidos, linkCardapio } from "../services/balcao360.js";
 import { unidadeSelecionada, EVENTO_UNIDADE } from "./unidades.js";
+import { abrirPedido } from "./formulario-pedido.js";
 
 const WHATS_HOSTS = ["bit.ly", "wa.me", "api.whatsapp.com", "whatsapp.com"];
 
@@ -70,5 +71,11 @@ export function aplicarCanais() {
 
 export function iniciarPedidos() {
   aplicarCanais();
+  // botões gerais "Fazer pedido": com WhatsApp, abrem o formulário de pedido
+  document.addEventListener("click", (e) => {
+    const a = e.target instanceof Element ? e.target.closest("a[data-pedido]") : null;
+    if (!a || a.dataset.canal !== "whatsapp" || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (abrirPedido()) e.preventDefault();
+  });
   document.addEventListener(EVENTO_UNIDADE, aplicarCanais);
 }

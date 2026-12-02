@@ -258,6 +258,51 @@
     </p>
   </footer>
 
+  <!-- Formulário de pedido: monta a mensagem e abre o WhatsApp. Nada é armazenado. -->
+  <dialog class="pedido-dialog" id="pedido-dialog" aria-labelledby="pedido-titulo">
+    <form class="pedido-form" novalidate>
+      <button class="pedido-fechar" type="button" aria-label="Fechar">×</button>
+      <div class="pedido-produto" data-produto hidden>
+        <div class="pedido-foto-box" data-foto></div>
+        <div>
+          <p class="produto-cat" data-cat></p>
+          <p class="pedido-produto-nome" data-nome></p>
+        </div>
+      </div>
+      <h2 id="pedido-titulo">Seu <em>pedido</em>.</h2>
+      <p class="pedido-sub">Preencha e envie: a conversa abre no WhatsApp da Jociana com tudo pronto.</p>
+      <label class="campo" data-campo-oque hidden>
+        <span>O que você quer encomendar?</span>
+        <textarea name="oque" rows="2" maxlength="300" placeholder="Ex.: bolo de Leite Ninho com morango"></textarea>
+      </label>
+      <label class="campo">
+        <span>Seu nome</span>
+        <input name="nome" autocomplete="name" maxlength="80" required />
+      </label>
+      <div class="campo-duplo">
+        <label class="campo">
+          <span>Quantidade ou tamanho</span>
+          <input name="quantidade" maxlength="80" placeholder="Ex.: para 20 pessoas" />
+        </label>
+        <label class="campo">
+          <span>Para quando?</span>
+          <input name="data" type="date" />
+        </label>
+      </div>
+      <label class="campo" data-campo-unidade hidden>
+        <span>Unidade de preferência</span>
+        <select name="unidade"></select>
+      </label>
+      <label class="campo">
+        <span>Observações</span>
+        <textarea name="obs" rows="3" maxlength="500" placeholder="Tema, frase no bolo, restrições..."></textarea>
+      </label>
+      <p class="pedido-aviso" role="status" aria-live="polite"></p>
+      <button class="botao botao-grande pedido-enviar" type="submit">Enviar pelo WhatsApp</button>
+      <p class="pedido-nota">Disponibilidade, valores e prazos são confirmados pela equipe na conversa.</p>
+    </form>
+  </dialog>
+
   <script type="module" src="js/app.js"></script>
   <script type="module" src="main.js"></script>
 </body>

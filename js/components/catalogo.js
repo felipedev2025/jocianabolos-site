@@ -9,6 +9,7 @@ import { CATALOGO } from "../config.js";
 import { el, formatarPreco, normalizar, imagemResponsiva } from "../lib/util.js";
 import { apiDisponivel, buscarCatalogo, adaptarCatalogo } from "../services/balcao360.js";
 import { canalPedido } from "./pedidos.js";
+import { abrirPedido } from "./formulario-pedido.js";
 import { unidadeSelecionada, EVENTO_UNIDADE } from "./unidades.js";
 
 const estado = {
@@ -117,7 +118,16 @@ function cardProduto(p) {
         disp.ok === false ? el("p", { class: "selo selo-alerta", text: disp.motivo }) : null,
         el(
           "a",
-          { class: "botao botao-pequeno", href: canal.href, target: "_blank", rel: "noopener" },
+          {
+            class: "botao botao-pequeno",
+            href: canal.href,
+            target: "_blank",
+            rel: "noopener",
+            // WhatsApp: abre o formulário com o bolo já escolhido
+            onclick: (e) => {
+              if (canal.tipo === "whatsapp" && abrirPedido({ produto: p, categoria: cat?.nome || null })) e.preventDefault();
+            },
+          },
           disp.ok === false ? "Consultar" : "Pedir",
           el("span", { class: "sr-only", text: `${canal.tipo === "whatsapp" ? " pelo WhatsApp" : ""}: ${p.nome}` })
         )
